@@ -1,0 +1,40 @@
+# ===== JobConnect .gitignore =====
+
+# Maven build output
+target/
+build_classes/
+build_output/
+*.jar
+*.war
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Spring Boot application properties (contains secrets!)
+# DO NOT commit your actual passwords to GitHub
+# Instead, use environment variables or application-local.properties
+# application-local.properties
+# application-secret.properties
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node.js (Frontend)
+node_modules/
+dist/
+.env
+.env.local
+.env.production
+
+# VS Code
+.vscode/
