@@ -40,4 +40,5 @@ public class AdminController {
                 .build());
         return ResponseEntity.ok(ApiResponse.success("Users retrieved successfully", userDtoPage));
     }
+
 }

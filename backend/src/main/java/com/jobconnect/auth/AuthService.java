@@ -42,6 +42,11 @@ public class AuthService {
     @Transactional
     public AuthResponse register(RegisterRequest request) {
 
+        // Admins are never created through public registration
+        if (request.getRole() == User.Role.ROLE_ADMIN) {
+            throw new BadRequestException("Invalid role");
+        }
+
         // 1. Check for duplicate email
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new BadRequestException("An account with this email already exists");

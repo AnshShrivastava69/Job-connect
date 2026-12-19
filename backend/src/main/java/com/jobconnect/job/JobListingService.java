@@ -188,7 +188,11 @@ public class JobListingService {
         dto.setStatus(listing.getStatus());
         dto.setCreatedAt(listing.getCreatedAt());
         dto.setEmployerId(listing.getEmployer().getId());
-        dto.setCompanyName(listing.getEmployer().getCompanyName());
+        dto.setCompanyName(listing.getExternalCompany() != null
+                ? listing.getExternalCompany()
+                : listing.getEmployer().getCompanyName());
+        dto.setSource(listing.getSource());
+        dto.setExternalUrl(listing.getExternalUrl());
         dto.setCompanyLocation(listing.getEmployer().getLocation());
         dto.setIndustry(listing.getEmployer().getIndustry());
 

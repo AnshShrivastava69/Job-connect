@@ -31,5 +31,10 @@ public interface JobListingRepository extends JpaRepository<JobListing, Long>, J
     );
 
     // Count job listings by status (e.g. OPEN, CLOSED)
+    @org.springframework.transaction.annotation.Transactional
+    void deleteBySourceIsNotNull();
+
+    boolean existsBySourceAndExternalId(String source, String externalId);
+
     long countByStatus(JobListing.ListingStatus status);
 }

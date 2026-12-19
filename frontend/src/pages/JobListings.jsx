@@ -198,7 +198,10 @@ const JobListings = () => {
                   <Link to={`/jobs/${job.id}`}>{job.title}</Link>
                 </h3>
 
-                <p className="text-sm font-semibold text-gray-600">{job.companyName || 'Verified Employer'}</p>
+                <p className="text-sm font-semibold text-gray-600">
+                  {job.companyName || 'Verified Employer'}
+                  {job.source && <span className="ml-2 text-xs font-semibold bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-md">via {job.source}</span>}
+                </p>
 
                 <div className="flex flex-wrap gap-3 text-xs text-gray-500 pt-2">
                   <span className="flex items-center space-x-1 bg-gray-50 px-2.5 py-1 rounded-md">
@@ -220,12 +223,31 @@ const JobListings = () => {
               </div>
 
               <div className="pt-6 border-t border-gray-100 mt-4">
-                <Link
-                  to={`/jobs/${job.id}`}
-                  className="block text-center bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white font-bold py-2.5 rounded-xl transition-all text-sm"
-                >
-                  View Details & Apply
-                </Link>
+                {job.externalUrl ? (
+                  <div className="grid grid-cols-2 gap-2">
+                    <Link
+                      to={`/jobs/${job.id}`}
+                      className="block text-center bg-gray-50 hover:bg-gray-100 text-gray-700 font-bold py-2.5 rounded-xl transition-all text-sm"
+                    >
+                      Details
+                    </Link>
+                    <a
+                      href={job.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl transition-all text-sm"
+                    >
+                      Apply on {job.source} ↗
+                    </a>
+                  </div>
+                ) : (
+                  <Link
+                    to={`/jobs/${job.id}`}
+                    className="block text-center bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white font-bold py-2.5 rounded-xl transition-all text-sm"
+                  >
+                    View Details & Apply
+                  </Link>
+                )}
               </div>
             </div>
           ))}

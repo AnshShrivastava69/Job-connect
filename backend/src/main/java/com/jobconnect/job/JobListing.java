@@ -74,6 +74,25 @@ public class JobListing {
     @Builder.Default
     private ListingStatus status = ListingStatus.OPEN;
 
+    // ---- Imported (external) listings ----
+    // null for jobs posted directly by employers on JobConnect
+
+    /** Where the listing came from, e.g. "Remotive", "Arbeitnow", "Adzuna". */
+    @Column(name = "source", length = 40)
+    private String source;
+
+    /** The id of the listing on the source site (used to avoid duplicate imports). */
+    @Column(name = "external_id", length = 120)
+    private String externalId;
+
+    /** Link to the original posting - seekers apply there. */
+    @Column(name = "external_url", length = 600)
+    private String externalUrl;
+
+    /** Company name as shown on the source site. */
+    @Column(name = "external_company", length = 150)
+    private String externalCompany;
+
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;

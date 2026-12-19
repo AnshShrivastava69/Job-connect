@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
-import { Building2, MapPin, DollarSign, Calendar, Send, CheckCircle2, AlertCircle, ArrowLeft, FileText, Target, Clock } from 'lucide-react';
+import { Building2, MapPin, DollarSign, Calendar, Send, CheckCircle2, AlertCircle, ArrowLeft, FileText, Target, Clock, ExternalLink } from 'lucide-react';
 import SkillChips from '../components/SkillChips';
 
 const JobDetail = () => {
@@ -120,6 +120,7 @@ const JobDetail = () => {
             <p className="text-lg font-semibold text-gray-700 flex items-center space-x-2">
               <Building2 className="w-5 h-5 text-gray-400" />
               <span>{job.companyName || 'Verified Employer'}</span>
+              {job.source && <span className="text-xs font-semibold bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-md">via {job.source}</span>}
             </p>
           </div>
 
@@ -227,7 +228,25 @@ const JobDetail = () => {
           <p className="text-gray-700 leading-relaxed whitespace-pre-line text-sm">{job.description}</p>
         </div>
 
+        {/* Imported job: apply on the original site */}
+        {job.externalUrl && (
+          <div className="pt-6 border-t border-gray-100 space-y-3">
+            <h3 className="text-lg font-bold text-gray-900">Apply</h3>
+            <p className="text-sm text-gray-500">This job is listed on {job.source}. You will apply on the original site.</p>
+            <a
+              href={job.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-3 rounded-xl shadow-md transition-all"
+            >
+              <ExternalLink className="w-4 h-4" />
+              <span>Apply on {job.source}</span>
+            </a>
+          </div>
+        )}
+
         {/* Application Form */}
+        {!job.externalUrl && (
         <div className="pt-6 border-t border-gray-100 space-y-4">
           <h3 className="text-lg font-bold text-gray-900">Submit Application</h3>
 
@@ -294,6 +313,7 @@ const JobDetail = () => {
             </form>
           )}
         </div>
+        )}
       </div>
     </div>
   );

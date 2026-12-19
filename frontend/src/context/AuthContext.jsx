@@ -59,7 +59,9 @@ export const AuthProvider = ({ children }) => {
 
       return { success: true, role: data.role };
     } catch (error) {
-      const message = error.response?.data?.message || 'Registration failed. Please try again.';
+      const message = error.response
+        ? (error.response.data?.message || `Registration failed (server error ${error.response.status}).`)
+        : 'Cannot reach the server. Make sure the backend is running on port 8080 and PostgreSQL is up.';
       return { success: false, message };
     } finally {
       setLoading(false);

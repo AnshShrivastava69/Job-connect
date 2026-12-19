@@ -27,6 +27,10 @@ public class JobListingDto {
     private String companyLocation;
     private String industry;
 
+    // Set only for jobs imported from external job sites
+    private String source;
+    private String externalUrl;
+
     // Skill match (only filled in for logged-in seekers when the job lists required skills)
     private Integer matchScore;
     private List<String> matchedSkills;

@@ -34,6 +34,10 @@ public class ApplicationService {
         JobListing job = jobListingRepository.findById(jobId)
                 .orElseThrow(() -> new ResourceNotFoundException("Job not found with id: " + jobId));
 
+        if (job.getExternalUrl() != null) {
+            throw new BadRequestException("This job is listed on " + job.getSource() + ". Please apply on the original site.");
+        }
+
         if (job.getStatus() == JobListing.ListingStatus.CLOSED) {
             throw new BadRequestException("This job listing is closed and no longer accepting applications");
         }
